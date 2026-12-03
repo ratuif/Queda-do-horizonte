@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operação Triângulo Esférico | Experimento Científico de Aviação</title>
+    <!-- Carregando Tailwind CSS para estilização responsiva e moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Carregando ícones Lucide para elementos visuais limpos -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        skydeep: '#0B132B',
+                        horizon: '#1C2541',
+                        ocean: '#3A506B',
+                        accent: '#00A8E8',
+                        accenthover: '#0081B4',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-accent selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGAÇÃO SUPERIOR (FIXA E RESPONSIVA)                       -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-skydeep/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Título -->
+                <a href="#" class="flex items-center space-x-2.5 group">
+                    <div class="bg-accent/20 p-2 rounded-lg border border-accent/40 group-hover:bg-accent/30 transition">
+                        <i data-lucide="compass" class="w-6 h-6 text-accent"></i>
+                    </div>
+                    <span class="font-bold text-lg sm:text-xl tracking-tight">Operação <span class="text-accent">Triângulo Esférico</span></span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <a href="#projeto" class="hover:text-white transition">O Projeto</a>
+                    <a href="#equipamentos" class="hover:text-white transition">Equipamentos</a>
+                    <a href="#documentos" class="hover:text-white transition">Documentos</a>
+                    <a href="#orcamento" class="hover:text-white transition">Orçamento</a>
+                    <a href="#apoiar" class="bg-accent hover:bg-accenthover text-white px-4 py-2 rounded-full font-semibold shadow-md transition transform hover:-translate-y-0.5">
+                        Apoiar o Voo
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none" aria-label="Abrir Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Expansível -->
+        <div id="mobile-menu" class="hidden md:hidden bg-horizon border-t border-slate-700 px-4 pt-2 pb-4 space-y-2">
+            <a href="#projeto" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">O Projeto</a>
+            <a href="#equipamentos" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">Equipamentos</a>
+            <a href="#documentos" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">Documentos</a>
+            <a href="#orcamento" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">Orçamento</a>
+            <a href="#apoiar" class="block px-3 py-2 mt-2 text-center rounded-lg text-base font-semibold bg-accent text-white">Apoiar o Voo</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO HERO (CAPA PRINCIPAL)                                           -->
+    <!-- ===================================================================== -->
+    <section class="relative bg-gradient-to-b from-skydeep via-horizon to-ocean text-white overflow-hidden">
+        <!-- Efeito visual sutil de grade / horizonte -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
+            <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 mb-6 text-xs sm:text-sm font-medium text-sky-200">
+                <i data-lucide="plane" class="w-4 h-4 text-accent"></i>
+                <span>Ciência Experimental • Dados Abertos • Medição Real</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Operação <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-accent">Triângulo Esférico</span>
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-lg sm:text-xl text-slate-200 font-normal leading-relaxed mb-10">
+                Vamos medir a curvatura da Terra de dentro de um avião, e você pode fazer parte disso.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#apoiar" class="w-full sm:w-auto px-8 py-4 bg-accent hover:bg-accenthover text-white font-bold rounded-xl shadow-lg shadow-accent/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base sm:text-lg">
+                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                    <span>Apoiar com Pix ou Nome no Avião</span>
+                </a>
+                <a href="#projeto" class="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 backdrop-blur-sm transition flex items-center justify-center gap-2 text-base sm:text-lg">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <span>Entender o Experimento</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Curva decorativa inferior simbolizando o horizonte -->
+        <div class="w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-8 sm:h-14 text-slate-50" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,120 Q600,0 1200,120 L1200,120 L0,120 Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 1: O PROJETO + ESPAÇO PARA IMAGEM ILUSTRANDO O VOO              -->
+    <!-- ===================================================================== -->
+    <section id="projeto" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-accent font-bold tracking-wider uppercase text-xs sm:text-sm">Metodologia Científica</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">O projeto</h2>
+            <p class="text-xl sm:text-2xl font-medium text-slate-700 leading-snug">
+                A pergunta é simples: quando subimos, o horizonte desce em relação ao nível dos olhos?
+            </p>
+        </div>
+
+        <!-- Grade Principal: Texto explicativo + Imagem do Voo -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            <!-- Coluna de Texto (7 colunas no desktop) -->
+            <div class="lg:col-span-7 space-y-6 text-slate-700 text-base sm:text-lg leading-relaxed">
+                <!-- Comparação de Modelos -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-sky-200 shadow-sm">
+                        <div class="flex items-center gap-2 text-sky-700 font-bold mb-2">
+                            <i data-lucide="globe" class="w-5 h-5 text-accent"></i>
+                            <span>Modelo Terra Esférica</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-600">
+                            Em uma Terra esférica, desce, e dá para calcular quanto. Esse ângulo é de cerca de <strong>0,7° a 500 m</strong> de altitude e de <strong>1,8° a 3.000 m</strong>, um pouco menos por causa da refração do ar.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center gap-2 text-slate-700 font-bold mb-2">
+                            <i data-lucide="minus" class="w-5 h-5 text-slate-500"></i>
+                            <span>Modelo Terra Plana</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-600">
+                            Em uma Terra plana, o horizonte ficaria na altura dos olhos em qualquer altitude, com <strong>ângulo praticamente zero</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <p>
+                    Em vez de discutir, vamos medir. Um avião vai subir em seis degraus de altitude: <strong>500, 1.000, 1.500, 2.000, 2.500 e 3.000 metros</strong>. Em cada degrau, câmeras nos dois lados da aeronave fotografam o horizonte, enquanto inclinômetros e GPS registram os dados. Depois comparamos o que medimos com o que cada modelo prevê.
+                </p>
+
+                <!-- Destaque: Nosso Compromisso -->
+                <div class="bg-skydeep text-white p-6 rounded-2xl shadow-md border-l-4 border-accent">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-accent shrink-0 mt-1"></i>
+                        <div>
+                            <h3 class="font-bold text-lg text-white mb-1">Nosso compromisso</h3>
+                            <p class="text-slate-200 text-sm sm:text-base">
+                                Publicar todos os dados brutos (fotos e planilha) e o resultado, seja ele qual for, para que qualquer pessoa possa refazer as contas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna da Imagem Ilustrando o Voo (5 colunas no desktop) -->
+            <div class="lg:col-span-5">
+                <!-- ================================================================= -->
+                <!-- ESPAÇO PARA ADICIONAR A IMAGEM ILUSTRANDO O VOO                   -->
+                <!-- INSTRUÇÃO: Substitua o link dentro de src="..." pelo caminho ou   -->
+                <!-- URL da sua imagem (ex: "imagens/esquema-voo.png").                 -->
+                <!-- ================================================================= -->
+                <div class="bg-white p-3 rounded-2xl shadow-lg border border-slate-200">
+                    <div class="relative overflow-hidden rounded-xl bg-slate-100 aspect-[4/3] flex items-center justify-center">
+                        <img 
+                            src="https://placehold.co/800x600/0B132B/38BDF8?text=ADICIONE+AQUI+A+IMAGEM%0AILUSTRANDO+O+VOO+%28500m+a+3000m%29" 
+                            alt="Ilustração dos degraus de altitude do voo e medição do horizonte" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x600/1C2541/FFFFFF?text=Ilustracao+do+Voo';"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="pt-3 px-2 pb-1 flex items-center justify-between text-xs text-slate-500">
+                        <span class="flex items-center gap-1.5 font-medium">
+                            <i data-lucide="image" class="w-4 h-4 text-accent"></i>
+                            Esquema de subida: 500m a 3.000m
+                        </span>
+                        <span>6 patamares de medição</span>
+                    </div>
+                </div>
+                <!-- FIM DO ESPAÇO DA IMAGEM DO VOO                                    -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 2: EQUIPAMENTOS                                                 -->
+    <!-- ===================================================================== -->
+    <section id="equipamentos" class="py-16 sm:py-24 bg-white border-y border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-accent font-bold tracking-wider uppercase text-xs sm:text-sm">Instrumentação a Bordo</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-3">Equipamentos</h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Estes são os equipamentos que o projeto precisa:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-accent/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="camera" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">2 câmeras (esquerda e direita)</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Fotografam o horizonte. Usam lente fixa, sem zoom, com estabilização desligada e foco no infinito.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-accent/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="ruler" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Suportes rígidos com inclinômetro</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Medem a inclinação exata de cada câmera.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-accent/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="navigation" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Registrador de voo (GPS e barômetro)</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Anota a altitude e a hora de cada foto.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-accent/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="thermometer" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Termômetro e dados meteorológicos</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Permitem estimar o efeito da refração do ar.
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-accent/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="video" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Câmera de documentação</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Filma o altímetro e o relógio durante as medidas, sem cortes.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-accent/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="crosshair" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Alvo de calibração</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Serve para calibrar a escala angular das câmeras em solo, antes do voo.
+                    </p>
+                </div>
+
+                <!-- Card 7 (Centralizado em telas grandes) -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-accent/50 hover:shadow-md transition md:col-span-2 lg:col-span-3 lg:max-w-md lg:mx-auto w-full">
+                    <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Ficha de dados impressa</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Guarda uma cópia manual de segurança de tudo o que for medido.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 3: DOCUMENTOS DO PROJETO (ESPAÇO PARA ADICIONAR SEUS ARQUIVOS)  -->
+    <!-- ===================================================================== -->
+    <section id="documentos" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-accent font-bold tracking-wider uppercase text-xs sm:text-sm">Transparência e Rigor</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-3">Documentos do Projeto</h2>
+            <p class="text-slate-600 text-base sm:text-lg">
+                Acesse o protocolo técnico, planilhas de previsão, comprovantes financeiros e os dados brutos publicados antes e depois do voo.
+            </p>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- ESPAÇO PARA ADICIONAR DOCUMENTOS SOBRE O PROJETO                      -->
+        <!-- INSTRUÇÃO: Para cada documento, basta alterar o texto de "href='#'"   -->
+        <!-- para o link do seu PDF, Google Drive, GitHub ou planilha, e atualizar -->
+        <!-- o título e a descrição abaixo. Copie um bloco <a> para adicionar mais.-->
+        <!-- ===================================================================== -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- DOCUMENTO 1 (Exemplo: Protocolo do Experimento) -->
+            <a href="#LINK-DO-SEU-DOCUMENTO-1" target="_blank" rel="noopener noreferrer" class="group bg-white p-6 rounded-2xl border border-slate-200 hover:border-accent shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF / Protocolo
+                        </span>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-accent transition"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 group-hover:text-accent transition mb-2">
+                        Protocolo Experimental e Previsões
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">
+                        Documento pré-voo detalhando o método de medição, critérios de aceitação e cálculos teóricos.
+                    </p>
+                </div>
+                <div class="text-xs font-semibold text-accent flex items-center gap-1">
+                    <span>[Substituir link no código]</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </div>
+            </a>
+
+            <!-- DOCUMENTO 2 (Exemplo: Planilha de Cálculos e Dados Brutos) -->
+            <a href="#LINK-DO-SEU-DOCUMENTO-2" target="_blank" rel="noopener noreferrer" class="group bg-white p-6 rounded-2xl border border-slate-200 hover:border-accent shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                            <i data-lucide="table" class="w-3.5 h-3.5"></i> Planilha / Dados
+                        </span>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-accent transition"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 group-hover:text-accent transition mb-2">
+                        Planilha de Medições e Fórmulas
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">
+                        Tabela aberta para conferência dos ângulos, altitudes GPS/barômetro e dados brutos do voo.
+                    </p>
+                </div>
+                <div class="text-xs font-semibold text-accent flex items-center gap-1">
+                    <span>[Substituir link no código]</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </div>
+            </a>
+
+            <!-- DOCUMENTO 3 (Exemplo: Prestação de Contas e Notas Fiscais) -->
+            <a href="#LINK-DO-SEU-DOCUMENTO-3" target="_blank" rel="noopener noreferrer" class="group bg-white p-6 rounded-2xl border border-slate-200 hover:border-accent shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+                            <i data-lucide="receipt" class="w-3.5 h-3.5"></i> Transparência
+                        </span>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-accent transition"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 group-hover:text-accent transition mb-2">
+                        Comprovantes de Gastos e Notas
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">
+                        Pasta pública com todos os recibos de aluguel da aeronave, equipamentos e custos operacionais.
+                    </p>
+                </div>
+                <div class="text-xs font-semibold text-accent flex items-center gap-1">
+                    <span>[Substituir link no código]</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </div>
+            </a>
+
+        </div>
+        <!-- FIM DO ESPAÇO PARA ADICIONAR DOCUMENTOS                                -->
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 4: PARA ONDE VAI O SEU DINHEIRO (ORÇAMENTO)                     -->
+    <!-- ===================================================================== -->
+    <section id="orcamento" class="py-16 sm:py-24 bg-skydeep text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-horizon/80 border border-slate-700 rounded-3xl p-8 sm:p-12 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-8 border-b border-slate-700">
+                    <div>
+                        <span class="text-accent font-bold tracking-wider uppercase text-xs sm:text-sm">Financiamento Coletivo Transparente</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Para onde vai o seu dinheiro</h2>
+                    </div>
+                    <div class="bg-skydeep px-6 py-4 rounded-2xl border border-accent/40 text-left md:text-right shrink-0">
+                        <span class="block text-xs uppercase tracking-wider text-slate-400">Meta do Projeto</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-accent">R$ 30.000,00</span>
+                    </div>
+                </div>
+
+                <p class="text-slate-300 text-base sm:text-lg mt-8 mb-6">
+                    A meta é de <strong>R$ 30.000,00</strong>. O valor cobre:
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <div class="flex items-center gap-3 bg-skydeep/60 p-4 rounded-xl border border-slate-700/80">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0"></i>
+                        <span class="text-slate-200">Horas de voo (aeronave, combustível e piloto);</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-skydeep/60 p-4 rounded-xl border border-slate-700/80">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0"></i>
+                        <span class="text-slate-200">Um voo reserva, caso o clima atrapalhe;</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-skydeep/60 p-4 rounded-xl border border-slate-700/80">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0"></i>
+                        <span class="text-slate-200">Seguro;</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-skydeep/60 p-4 rounded-xl border border-slate-700/80">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0"></i>
+                        <span class="text-slate-200">Equipamentos;</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-skydeep/60 p-4 rounded-xl border border-slate-700/80">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0"></i>
+                        <span class="text-slate-200">Produção do vídeo;</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-skydeep/60 p-4 rounded-xl border border-slate-700/80">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0"></i>
+                        <span class="text-slate-200">Custos administrativos.</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 text-sm sm:text-base text-sky-200 bg-accent/10 border border-accent/30 p-4 rounded-xl">
+                    <i data-lucide="file-check-2" class="w-5 h-5 text-accent shrink-0"></i>
+                    <p><strong>Todos os gastos serão publicados aqui, com os comprovantes.</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 5: COMO APOIAR (PIX, NOME NO AVIÃO E LIVRO "NIGHTMARE")         -->
+    <!-- ===================================================================== -->
+    <section id="apoiar" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-accent font-bold tracking-wider uppercase text-xs sm:text-sm">Faça Parte da História</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-3">Apoie a Operação Triângulo Esférico</h2>
+            <p class="text-slate-600 text-base sm:text-lg">
+                Qualquer valor ajuda a tirar o projeto do papel. Escolha como você quer participar:
+            </p>
+        </div>
+
+        <!-- BLOCO PRINCIPAL: DOE PELO PIX -->
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-10 mb-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Informações da Chave Pix + Botão Copiar (7 colunas) -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 px-3.5 py-1.5 rounded-full text-sm font-bold border border-emerald-200">
+                        <i data-lucide="qr-code" class="w-4 h-4"></i>
+                        <span>Contribuição Direta</span>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Doe pelo Pix</h3>
+                    <p class="text-slate-600 text-base sm:text-lg">
+                        Qualquer valor ajuda a tirar o projeto do papel.
+                    </p>
+
+                    <!-- Caixa da Chave Pix com Botão de Copiar -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                        <div>
+                            <label for="pix-key-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                Chave Pix
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <!-- ===================================================== -->
+                                <!-- INSTRUÇÃO: Substitua [SUA CHAVE PIX] abaixo pela sua  -->
+                                <!-- chave Pix real dentro do atributo value="..."         -->
+                                <!-- ===================================================== -->
+                                <input 
+                                    id="pix-key-input" 
+                                    type="text" 
+                                    readonly 
+                                    value="[SUA CHAVE PIX]" 
+                                    class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-slate-900 font-mono text-sm sm:text-base font-semibold focus:outline-none focus:ring-2 focus:ring-accent"
+                                >
+                                <button 
+                                    id="copy-pix-btn" 
+                                    type="button"
+                                    onclick="copiarChavePix()"
+                                    class="shrink-0 bg-accent hover:bg-accenthover text-white font-bold px-6 py-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                                >
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                    <span id="copy-pix-text">Copiar Chave</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+                            <span class="text-slate-500">Nome do recebedor:</span>
+                            <!-- ===================================================== -->
+                            <!-- INSTRUÇÃO: Substitua [NOME] pelo nome do titular      -->
+                            <!-- ===================================================== -->
+                            <span class="font-bold text-slate-900">[NOME]</span>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-600 text-sm sm:text-base font-medium flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-accent shrink-0"></i>
+                        <span>Obrigado por apoiar a ciência feita com medição e transparência.</span>
+                    </p>
+                </div>
+
+                <!-- Espaço para o QR Code do Pix (5 colunas) -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <!-- ================================================================= -->
+                    <!-- ESPAÇO PARA ADICIONAR A IMAGEM DO QR CODE DO PIX                  -->
+                    <!-- INSTRUÇÃO: Substitua o src="..." abaixo pela imagem do seu QR Code-->
+                    <!-- ================================================================= -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border-2 border-dashed border-slate-300 text-center max-w-xs w-full">
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 aspect-square flex items-center justify-center mb-3">
+                            <img 
+                                src="https://placehold.co/300x300/FFFFFF/0B132B?text=AQUI+ENTRA%0AO+QR+CODE+PIX" 
+                                alt="QR Code Pix para doação" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/300x300/FFFFFF/0B132B?text=QR+Code+Pix';"
+                                class="w-full h-full object-contain rounded-lg"
+                            >
+                        </div>
+                        <span class="text-xs font-medium text-slate-500 block">
+                            Aponte a câmera do app do seu banco para ler o QR Code
+                        </span>
+                    </div>
+                    <!-- FIM DO ESPAÇO DO QR CODE                                          -->
+                </div>
+
+            </div>
+        </div>
+
+        <!-- OPÇÕES COM RECOMPENSA: NOME NO AVIÃO & LIVRO NIGHTMARE -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- CARD RECOMPENSA 1: SEU NOME NO AVIÃO -->
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-accent text-white text-xs font-extrabold px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
+                    Recompensa
+                </div>
+
+                <div>
+                    <div class="w-12 h-12 bg-sky-100 text-accent rounded-2xl flex items-center justify-center mb-5">
+                        <i data-lucide="plane-takeoff" class="w-6 h-6"></i>
+                    </div>
+
+                    <h3 class="text-2xl font-extrabold text-slate-900 mb-3">
+                        Seu nome no avião: <span class="text-accent">R$ 45,00</span>
+                    </h3>
+
+                    <p class="text-slate-700 font-medium mb-4">
+                        Quer ver seu nome voando com o experimento? Faça uma doação de <strong>R$ 45,00</strong> e tenha o seu nome adesivado no avião.
+                    </p>
+
+                    <ol class="space-y-3 text-slate-600 text-sm sm:text-base mb-6 list-decimal list-inside bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <li>Faça o Pix de <strong>R$ 45,00</strong> para a chave acima.</li>
+                        <!-- ===================================================== -->
+                        <!-- INSTRUÇÃO: Substitua [E-MAIL OU WHATSAPP] pelo seu    -->
+                        <!-- contato real para recebimento dos comprovantes.       -->
+                        <!-- ===================================================== -->
+                        <li>Envie o comprovante e o nome, do jeito que quer que ele apareça, para <strong class="text-slate-900">[E-MAIL OU WHATSAPP]</strong>.</li>
+                        <li>Pronto: seu nome entra na lista de apoiadores que serão adesivados na aeronave do voo.</li>
+                    </ol>
+                </div>
+
+                <div class="text-xs text-slate-500 border-t border-slate-100 pt-4">
+                    Os nomes serão aplicados no avião usado no experimento, até o limite de espaço disponível.
+                </div>
+            </div>
+
+            <!-- CARD RECOMPENSA 2: LIVRO "NIGHTMARE" -->
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-horizon text-white text-xs font-extrabold px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
+                    Livro + Nome no Avião
+                </div>
+
+                <div>
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-700 rounded-2xl flex items-center justify-center mb-5">
+                        <i data-lucide="book-marked" class="w-6 h-6"></i>
+                    </div>
+
+                    <h3 class="text-2xl font-extrabold text-slate-900 mb-3">
+                        Ou leve o livro "Nightmare"
+                    </h3>
+
+                    <p class="text-slate-700 font-medium mb-4">
+                        Prefere um livro? Adquira o livro <strong>"Nightmare"</strong> e receba o mesmo benefício: seu nome adesivado no avião do projeto.
+                    </p>
+
+                    <div class="space-y-3 text-slate-600 text-sm sm:text-base mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <!-- ===================================================== -->
+                        <!-- INSTRUÇÃO: Substitua [LINK E PREÇO DO LIVRO] e o      -->
+                        <!-- atributo href="..." pelo link de venda do seu livro.  -->
+                        <!-- ===================================================== -->
+                        <p>
+                            Compre o livro em: 
+                            <a href="#LINK-DO-LIVRO" target="_blank" rel="noopener noreferrer" class="text-accent font-bold underline hover:text-accenthover break-words">
+                                [LINK E PREÇO DO LIVRO]
+                            </a>
+                        </p>
+                        <!-- ===================================================== -->
+                        <!-- INSTRUÇÃO: Substitua [E-MAIL OU WHATSAPP] pelo seu    -->
+                        <!-- contato real para recebimento dos comprovantes.       -->
+                        <!-- ===================================================== -->
+                        <p>
+                            Envie o comprovante da compra e o nome, do jeito que quer que ele apareça, para <strong class="text-slate-900">[E-MAIL OU WHATSAPP]</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-sm font-medium text-slate-700 border-t border-slate-100 pt-4">
+                    Você aproveita uma boa leitura e ainda faz parte da história do projeto.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RODAPÉ                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-skydeep text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2 text-white font-bold">
+                <i data-lucide="compass" class="w-5 h-5 text-accent"></i>
+                <span>Operação Triângulo Esférico</span>
+            </div>
+            <p class="text-center sm:text-right">
+                Ciência feita com medição, dados abertos e transparência.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- NOTIFICAÇÃO FLUTUANTE (TOAST) AO COPIAR A CHAVE PIX                   -->
+    <!-- ===================================================================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3">
+        <div class="bg-emerald-500/20 text-emerald-400 p-1.5 rounded-lg">
+            <i data-lucide="check" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <p class="font-bold text-sm">Chave Pix copiada!</p>
+            <p class="text-xs text-slate-300">Cole no aplicativo do seu banco para doar.</p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPTS DE INTERATIVIDADE                                             -->
+    <!-- ===================================================================== -->
+    <script>
+        // Inicializa os ícones Lucide
+        lucide.createIcons();
+
+        // Controle do Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fecha o menu mobile automaticamente ao clicar em um link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Função para copiar a Chave Pix com compatibilidade total
+        function copiarChavePix() {
+            const pixInput = document.getElementById('pix-key-input');
+            const copyBtnText = document.getElementById('copy-pix-text');
+            const toast = document.getElementById('toast-notification');
+
+            // Seleciona o texto do campo
+            pixInput.select();
+            pixInput.setSelectionRange(0, 99999); // Para dispositivos móveis
+
+            try {
+                // Copia usando execCommand para garantir funcionamento em qualquer navegador/iframe
+                document.execCommand('copy');
+
+                // Feedback visual no botão
+                const originalText = copyBtnText.innerText;
+                copyBtnText.innerText = 'Copiado!';
+
+                // Mostra a notificação flutuante
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                // Restaura o estado original após 3 segundos
+                setTimeout(() => {
+                    copyBtnText.innerText = originalText;
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 3000);
+            } catch (err) {
+                console.error('Erro ao copiar chave Pix:', err);
+            }
+
+            // Remove a seleção visual do input
+            window.getSelection().removeAllRanges();
+        }
+    </script>
+</body>
+</html>
